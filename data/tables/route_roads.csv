@@ -1,0 +1,19 @@
+route,from,to,road,km
+R01,Los Angeles,San Francisco,I 5,470.2
+R01,Los Angeles,San Francisco,I 580,100.3
+R01,Los Angeles,San Francisco,US 101,17.6
+R01,Los Angeles,San Francisco,I 80,11.5
+R01,Los Angeles,San Francisco,CA 170,9.5
+R01,Los Angeles,San Francisco,CA 170 EXPR,1.1
+R02,San Francisco,Las Vegas,I 5,310.1
+R02,San Francisco,Las Vegas,I 15,252.1
+R02,San Francisco,Las Vegas,CA 58,230.8
+R02,San Francisco,Las Vegas,I 580,99.8
+R02,San Francisco,Las Vegas,I 80,12
+R02,San Francisco,Las Vegas,US 101,1.7
+R03,Las Vegas,Los Angeles,I 15,362.6
+R03,Las Vegas,Los Angeles,I 10,41.6
+R03,Las Vegas,Los Angeles,I 10 EXPR,22.1
+R03,Las Vegas,Los Angeles,I-10,1.8
+R03,Las Vegas,Los Angeles,South Commerce Street,0.7
+R03,Las Vegas,Los Angeles,SR 159,0.4

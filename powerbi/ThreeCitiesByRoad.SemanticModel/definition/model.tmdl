@@ -1,0 +1,15 @@
+model Model
+	culture: en-AU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AU
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","GetFile","Routes","RouteRoads","CityHalls"]
+
+ref table Routes
+ref table RouteRoads
+ref table CityHalls
+
+ref cultureInfo en-AU

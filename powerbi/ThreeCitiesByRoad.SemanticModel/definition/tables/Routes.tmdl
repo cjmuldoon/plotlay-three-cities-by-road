@@ -1,0 +1,117 @@
+table Routes
+	lineageTag: b4106722-9f91-bece-9cdf-c66681cdd7a3
+
+	/// Kilometres along the roads
+	measure 'Km by road' = SUM ( Routes[km] )
+		formatString: #,0.0
+		lineageTag: baee6187-3e99-ad1b-14ec-1fd4acb878df
+
+	/// Kilometres in straight lines (geodesics)
+	measure 'Km straight' = SUM ( Routes[straight_km] )
+		formatString: #,0.0
+		lineageTag: 02a3912f-b2df-a65b-059a-a95493aef1db
+
+	/// Kilometres more by road than in straight lines
+	measure 'Km more by road' = [Km by road] - [Km straight]
+		formatString: #,0.0
+		lineageTag: 210a4def-73ae-76bc-33d8-ba13146cbb77
+
+	/// How much longer the roads are than the straight lines
+	measure 'Longer by road' = DIVIDE ( [Km by road], [Km straight] ) - 1
+		formatString: 0%
+		lineageTag: 692a1c12-43e9-26b3-9095-5a7a595205a8
+
+	/// A model: typical speeds or mapped limits, no traffic, no stops. Not a traffic forecast
+	measure 'Hours on empty roads' = DIVIDE ( SUM ( Routes[minutes] ), 60 )
+		formatString: #,0.0
+		lineageTag: c0d8d11f-d97a-ac1d-0549-1f4aca11c23d
+
+	column route
+		dataType: string
+		lineageTag: 8de50ccb-fbe7-757c-45f6-f61c0737af6f
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column from
+		dataType: string
+		lineageTag: 5e743135-162b-9bd8-e81c-7428b62d3e20
+		summarizeBy: none
+		sourceColumn: from
+
+		annotation SummarizationSetBy = Automatic
+
+	column to
+		dataType: string
+		lineageTag: 1074877c-c1a0-dee3-32bb-76a4902daa6e
+		summarizeBy: none
+		sourceColumn: to
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e572bb35-e2f4-606b-6bda-70204b1e37a4
+		summarizeBy: none
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 706ac529-f282-4700-b220-5e2b9156e486
+		summarizeBy: none
+		sourceColumn: minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column straight_km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 65b34e4f-1f38-e51f-63fd-530b3b9c243d
+		summarizeBy: none
+		sourceColumn: straight_km
+
+		annotation SummarizationSetBy = Automatic
+
+	column detour_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 8107ae83-5ba8-8b8d-e843-39d02727560e
+		summarizeBy: none
+		sourceColumn: detour_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column freeway_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 330d7bf1-bcc6-6c34-59d1-d4afe80b6131
+		summarizeBy: none
+		sourceColumn: freeway_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column via
+		dataType: string
+		lineageTag: 05590ac0-2cde-2b73-a275-f3c4cd1a2c36
+		summarizeBy: none
+		sourceColumn: via
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Routes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/routes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"route", "from", "to", "km", "minutes", "straight_km", "detour_pct", "freeway_pct", "via"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"route", type text}, {"from", type text}, {"to", type text}, {"km", type number}, {"minutes", Int64.Type}, {"straight_km", type number}, {"detour_pct", Int64.Type}, {"freeway_pct", Int64.Type}, {"via", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

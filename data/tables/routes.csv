@@ -1,0 +1,4 @@
+route,from,to,km,minutes,straight_km,detour_pct,freeway_pct,via
+R01,Los Angeles,San Francisco,614.3,344,559.3,10,100,"I 5, I 580, US 101"
+R02,San Francisco,Las Vegas,912.7,514,671.4,36,95,"I 5, I 15, CA 58"
+R03,Las Vegas,Los Angeles,432.5,241,366.8,18,99,"I 15, I 10, I 10 EXPR"

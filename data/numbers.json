@@ -1,0 +1,133 @@
+{
+ "network": {
+  "ways": 233928,
+  "km": 61330,
+  "source": "OpenStreetMap via Geofabrik (California and Nevada extracts of 25 November 2026)"
+ },
+ "routes": [
+  {
+   "key": "R01",
+   "from": "Los Angeles",
+   "to": "San Francisco",
+   "km": 614.3,
+   "minutes": 344,
+   "straight_km": 559.3,
+   "detour_pct": 10,
+   "freeway_pct": 100,
+   "roads": [
+    {
+     "name": "I 5",
+     "km": 470.2
+    },
+    {
+     "name": "I 580",
+     "km": 100.3
+    },
+    {
+     "name": "US 101",
+     "km": 17.6
+    },
+    {
+     "name": "I 80",
+     "km": 11.5
+    },
+    {
+     "name": "CA 170",
+     "km": 9.5
+    },
+    {
+     "name": "CA 170 EXPR",
+     "km": 1.1
+    }
+   ],
+   "snap_m": {
+    "from": 53,
+    "to": 65
+   }
+  },
+  {
+   "key": "R02",
+   "from": "San Francisco",
+   "to": "Las Vegas",
+   "km": 912.7,
+   "minutes": 514,
+   "straight_km": 671.4,
+   "detour_pct": 36,
+   "freeway_pct": 95,
+   "roads": [
+    {
+     "name": "I 5",
+     "km": 310.1
+    },
+    {
+     "name": "I 15",
+     "km": 252.1
+    },
+    {
+     "name": "CA 58",
+     "km": 230.8
+    },
+    {
+     "name": "I 580",
+     "km": 99.8
+    },
+    {
+     "name": "I 80",
+     "km": 12
+    },
+    {
+     "name": "US 101",
+     "km": 1.7
+    }
+   ],
+   "snap_m": {
+    "from": 65,
+    "to": 29
+   }
+  },
+  {
+   "key": "R03",
+   "from": "Las Vegas",
+   "to": "Los Angeles",
+   "km": 432.5,
+   "minutes": 241,
+   "straight_km": 366.8,
+   "detour_pct": 18,
+   "freeway_pct": 99,
+   "roads": [
+    {
+     "name": "I 15",
+     "km": 362.6
+    },
+    {
+     "name": "I 10",
+     "km": 41.6
+    },
+    {
+     "name": "I 10 EXPR",
+     "km": 22.1
+    },
+    {
+     "name": "I-10",
+     "km": 1.8
+    },
+    {
+     "name": "South Commerce Street",
+     "km": 0.7
+    },
+    {
+     "name": "SR 159",
+     "km": 0.4
+    }
+   ],
+   "snap_m": {
+    "from": 29,
+    "to": 53
+   }
+  }
+ ],
+ "total_km": 1959.5,
+ "total_min": 1099,
+ "straight_total_km": 1597.5,
+ "caveat": "Kilometres are measured along the roads as mapped. Minutes are a model: empty roads at each kind of road’s typical speed, no traffic and no stops. Not a traffic forecast."
+}

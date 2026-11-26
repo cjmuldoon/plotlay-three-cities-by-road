@@ -1,0 +1,61 @@
+table RouteRoads
+	lineageTag: 4ad94afa-9082-25a7-6343-55ef514b1e83
+
+	/// Kilometres on each road
+	measure 'Road km' = SUM ( RouteRoads[km] )
+		formatString: #,0.0
+		lineageTag: a538790c-922e-eff3-a2e7-468c26ab8174
+
+	column route
+		dataType: string
+		lineageTag: 49fd6b53-bba2-45d4-699d-50cddca51ca9
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column from
+		dataType: string
+		lineageTag: 9ed7298d-c993-3cc1-f3ed-3f1be656e3b3
+		summarizeBy: none
+		sourceColumn: from
+
+		annotation SummarizationSetBy = Automatic
+
+	column to
+		dataType: string
+		lineageTag: b231f7dd-b328-d74f-2202-287fd79c51ea
+		summarizeBy: none
+		sourceColumn: to
+
+		annotation SummarizationSetBy = Automatic
+
+	column road
+		dataType: string
+		lineageTag: fd83ff20-e766-e327-9e8b-79b4fd0e384d
+		summarizeBy: none
+		sourceColumn: road
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 40a97ed8-5edb-a7df-285b-2f7bff377166
+		summarizeBy: none
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RouteRoads = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(GetFile("tables/route_roads.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Promoted, {"route", "from", "to", "road", "km"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"route", type text}, {"from", type text}, {"to", type text}, {"road", type text}, {"km", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

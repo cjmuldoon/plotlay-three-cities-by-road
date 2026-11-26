@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "25ae1c537ab0fdf7f3f5",
+  "displayName": "The loop",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

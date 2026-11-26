@@ -1,0 +1,30 @@
+Los Angeles, San Francisco and Las Vegas by road
+Copyright 2026 Craig Muldoon. Made with Plotlay (https://www.getplotlay.com).
+
+This repository contains code, data we made from OpenStreetMap, and visuals.
+
+CODE
+  The notebook, the scripts and the Power BI project (its Power Query, DAX and report files) are licensed under the
+  MIT licence (LICENSE).
+
+DATA
+  The routes (data/geometry/routes.geojson), the city hall positions (data/geometry/city_halls.geojson), the tables in
+  data/tables/ and data/numbers.json are made from OpenStreetMap and are licensed under the Open Database License 1.0
+  (LICENSE-DATA). Please credit: "Routes by Plotlay (getplotlay.com) on OpenStreetMap roads, (c) OpenStreetMap
+  contributors".
+
+VISUALS
+  The map pictures and charts in visuals/ are licensed under Creative Commons Attribution 4.0 International
+  (https://creativecommons.org/licenses/by/4.0/). The map pictures show OpenStreetMap data: (c) OpenStreetMap
+  contributors, ODbL 1.0; tiles Protomaps; place names in Archivo Black, SIL Open Font License 1.1.
+
+UPSTREAM SOURCES
+
+  (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
+  California and Nevada extracts of 25 November 2026 from Geofabrik GmbH (https://download.geofabrik.de).
+    Changes: motorway, trunk and primary roads and their links kept; joined into one road network; the quickest route
+    between each pair of city halls worked out with Plotlay's drive-route engine; the lines simplified; kilometres,
+    minutes on empty roads, straight-line distances and the roads used added.
+
+The minutes are a model (each kind of road's typical speed, or its mapped speed limit, with no traffic and no stops).
+They are not a traffic forecast.
