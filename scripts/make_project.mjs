@@ -36,7 +36,7 @@ D.addDataShapes(p, { layer: halls.id, order: 'as-is', shapes: H.map(([k, n, st, 
 halls.attribution = 'City hall positions: OpenStreetMap contributors (ODbL)';
 const r = R.addDriveRoutes(p, { layer: halls.id, net, pairs: 'order', loop: true, keys: ['LA', 'SF', 'LV'], label: 'name', name: 'Round the three cities by road' });
 const L = D.findDataLayer(p, r.id);
-S.setDataStyle(p, { layer: L.id, by: 'field:route', custom: { type: 'cat', colours: ['#ff5d2e', '#7a3cff', '#00a58e'] }, lineWidth: 6, labels: 'none', opacity: 1 });
+S.setDataStyle(p, { layer: L.id, by: 'field:route', lineWidth: 6, labels: 'none', opacity: 1 });
 for (const [k, n] of H.map((h) => [h[0], h[1]])) { const [la, ln] = H.find((h) => h[0] === k)[4]; A.addShape(p, { type: 'marker', points: [fr.toM([la, ln])], label: `${n} City Hall`, layer: 'Cities', symbol: 'badge', colour: '#ff9e4f', size: 44, text: k }); }
 // the city halls stay in the project (the routes are worked out from them) but out of sight: the badges mark them
 { const l = p.layers.find((x) => x.id === halls.layerId); if (l) l.visible = false; }
